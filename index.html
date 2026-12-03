@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DJ7 TV - Actualités, sport, technologie et divertissement.">
+<title>DJ7 TV | Smart Search</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080b14;color:white;font-family:Arial,sans-serif}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202a40}
+.logo{font-size:27px;font-weight:900;color:#64b5ff}
+.logo span{color:white}
+nav a{color:#aaa;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:85px 18px 55px;background:radial-gradient(ellipse at top,#163c70,#080b14 70%)}
+.tag{color:#64b5ff;font-size:12px;letter-spacing:3px}
+h1{font-size:48px;margin:18px 0}
+h1 span{color:#64b5ff}
+.hero p{color:#aab4c8;margin-bottom:28px}
+.search{max-width:620px;margin:auto;display:flex;background:#151d2c;border:1px solid #365b8c;border-radius:14px;padding:7px}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px;font-size:15px}
+.search button{background:#2588ed;border:0;color:white;padding:12px 18px;border-radius:9px;font-weight:bold}
+main{padding:35px 6%}
+h2{margin-bottom:20px;font-size:23px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.card{background:#121a29;border:1px solid #26354d;border-radius:15px;padding:24px 15px;transition:.2s}
+.card:hover{border-color:#64b5ff;transform:translateY(-4px)}
+.card b{display:block;margin-bottom:8px}
+.card p{color:#9da9bd;font-size:12px}
+.result{margin-top:25px;color:#b9c8dc;line-height:1.8}
+footer{text-align:center;padding:30px;color:#77849b;border-top:1px solid #202a40;margin-top:45px;font-size:13px}
+@media(max-width:600px){h1{font-size:35px}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DJ7<span>TV</span></div>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#rubriques">Rubriques</a>
+<a href="#apropos">À propos</a>
+</nav>
+</header>
+<section class="hero" id="accueil">
+<div class="tag">LE MONDE À PORTÉE DE RECHERCHE</div>
+<h1>Explore le monde avec <span>DJ7 TV</span></h1>
+<p>Actualités, sport, technologie et divertissement.</p>
+<div class="search">
+<input id="query" type="search" placeholder="Que souhaites-tu rechercher ?">
+<button onclick="search()">RECHERCHER</button>
+</div>
+<div class="result" id="result"></div>
+</section>
+<main id="rubriques">
+<h2>Explorer les univers</h2>
+<div class="grid">
+<div class="card"><b>⚽ Sport</b><p>Football et compétitions</p></div>
+<div class="card"><b>🌍 Actualités</b><p>Les informations du monde</p></div>
+<div class="card"><b>💻 Technologie</b><p>Innovation et numérique</p></div>
+<div class="card"><b>🎮 Gaming</b><p>Jeux et divertissement</p></div>
+<div class="card"><b>🎬 Divertissement</b><p>Cinéma et culture</p></div>
+<div class="card"><b>🏢 Entreprises</b><p>Business et économie</p></div>
+</div>
+</main>
+<footer id="apropos">
+<strong>DJ7 TV</strong> — Smart Search<br><br>
+© 2026 DJ7 TV. Tous droits réservés.
+</footer>
+<script>
+function search(){
+const q=document.getElementById('query').value.trim();
+const result=document.getElementById('result');
+if(!q){result.textContent="Écris quelque chose à rechercher.";return;}
+result.innerHTML='Recherche sur : <strong></strong><br><a target="_blank" rel="noopener" style="color:#64b5ff" href="https://www.google.com/search?q='+encodeURIComponent(q)+'">Voir les résultats sur le Web ↗</a>';
+result.querySelector('strong').textContent=q;
+}
+document.getElementById('query').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+</script>
+</body>
+</html>
